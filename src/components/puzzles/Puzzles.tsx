@@ -167,10 +167,19 @@ function Puzzles({ id }: { id: string }) {
 
     let range = ratingRange;
     if (progressive) {
-      const rating = puzzles[currentPuzzle]?.rating;
-      if (rating) {
-        range = [rating + 50, rating + 100];
-        setRatingRange([rating + 50, rating + 100]);
+      const puzzle = puzzles[currentPuzzle];
+      const rating = puzzle?.rating;
+      if (rating && puzzle.completion !== "incomplete") {
+        if (puzzle.completion === "correct") {
+          range = [rating, rating + 50];
+        } else {
+          range = [rating - 50, rating];
+        }
+        range = [
+          Math.max(600, range[0]),
+          Math.min(2800, Math.max(range[0], range[1])),
+        ];
+        setRatingRange(range);
       }
     }
     const res = await commands.getPuzzle(db, range[0], range[1], effectiveSelectedTheme);
