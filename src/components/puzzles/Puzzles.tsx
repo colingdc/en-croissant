@@ -406,6 +406,7 @@ function Puzzles({ id }: { id: string }) {
                       min={600}
                       my="md"
                       max={2800}
+                      step={100}
                       value={ratingRange}
                       onChange={setRatingRange}
                       disabled={progressive}
